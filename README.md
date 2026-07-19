@@ -1,6 +1,6 @@
 # Network Traffic Analyzer
 
-Rule-based local packet capture and detection demo (FastAPI + Scapy) built for interview use.
+Rule-based local packet capture and detection demo (FastAPI + Scapy).
 
 ## Architecture (how it works)
 
@@ -288,11 +288,3 @@ Tables:
   - `NTA_RETENTION_SECONDS` is configured, but automatic purging is not currently executed as part of runtime.
 
 ---
-
-## Why this is interview-friendly
-
-The focus is on **simple, explainable signals** rather than black-box ML:
-
-- thresholds are explicit
-- evidence is stored with the alert
-- rules are easy to reason about and tune during discussion
