@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Local-only traffic analyzer</p>
+        <h1>{{ app_name }}</h1>
+        <p class="lede">Capturing live packets on <strong>{{ interface }}</strong>, applying transparent rules, and streaming detections back to the dashboard.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-card">
+          <span>Capture</span>
+          <strong id="capture-state">Running</strong>
+        </div>
+        <div class="meta-card">
+          <span>Interface</span>
+          <strong>{{ interface }}</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total Packets</span>
+        <strong id="total-packets">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Total Alerts</span>
+        <strong id="total-alerts">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Packets / sec</span>
+        <strong id="packets-per-second">0.0</strong>
+      </article>
+    </section>
+
+    <section class="grid two-col">
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <h2>Packets Per Second</h2>
+          <span>Rolling one-minute view</span>
+        </div>
+        <canvas id="pps-chart" height="120"></canvas>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <h2>Protocol Mix</h2>
+          <span>Current capture window</span>
+        </div>
+        <canvas id="protocol-chart" height="120"></canvas>
+      </article>
+    </section>
+
+    <section class="grid two-col">
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Live Packets</h2>
+          <span>Newest packets first</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Proto</th>
+                <th>Flags</th>
+                <th>Size</th>
+              </tr>
+            </thead>
+            <tbody id="packet-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Alerts</h2>
+          <span>Rule-based detections</span>
+        </div>
+        <div id="alerts" class="alerts"></div>
+      </article>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
